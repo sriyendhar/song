@@ -1,1 +1,701 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Music Player</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101018;
+    color: white;
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* LOGIN */
+
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #1d1d2b;
+    padding: 35px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.login-box h2 {
+    margin-bottom: 25px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #29293a;
+    border: 1px solid #444;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+}
+
+.primary {
+    width: 100%;
+    padding: 14px;
+    background: #a855f7;
+    color: white;
+    font-size: 16px;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+.primary:hover {
+    background: #9333ea;
+}
+
+#error {
+    color: #ff6b6b;
+    margin-top: 12px;
+}
+
+/* PLAYER */
+
+#playerPage {
+    display: none;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 25px;
+}
+
+header h2 {
+    color: #c084fc;
+}
+
+.logout {
+    padding: 10px 17px;
+    background: #343447;
+    color: white;
+    border-radius: 8px;
+}
+
+.upload-area {
+    background: #1d1d2b;
+    border: 2px dashed #a855f7;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.upload-area h3 {
+    margin-bottom: 12px;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #a855f7;
+    border-radius: 9px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+#songInput {
+    display: none;
+}
+
+.search {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: none;
+    background: #29293a;
+    color: white;
+    margin: 15px 0;
+    outline: none;
+}
+
+.section-title {
+    margin: 20px 0;
+}
+
+.song {
+    background: #1d1d2b;
+    padding: 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.song-icon {
+    width: 45px;
+    height: 45px;
+    background: #38304b;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-info h4 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.song-info p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.play-btn {
+    background: #a855f7;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 8px;
+}
+
+.delete-btn {
+    background: #48232e;
+    color: #ff7777;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* BOTTOM PLAYER */
+
+.bottom-player {
+    position: sticky;
+    bottom: 0;
+    background: #252536;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+#nowPlaying {
+    color: #c084fc;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+audio {
+    width: 100%;
+    height: 40px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.controls button {
+    background: #a855f7;
+    color: white;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+@media(max-width:500px) {
+    #playerPage {
+        padding: 13px;
+    }
+
+    .song {
+        gap: 8px;
+    }
+
+    .song-info h4 {
+        font-size: 13px;
+    }
+
+    .play-btn, .delete-btn {
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+    <div class="login-box">
+
+        <div class="logo">🎵</div>
+        <h2>Sri Music Player</h2>
+        <p style="color:#aaa">Login to listen to your music</p>
+
+        <input type="text" id="username"
+               placeholder="Username">
+
+        <input type="password" id="password"
+               placeholder="Password">
+
+        <button class="primary" onclick="login()">
+            Login
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+</div>
+
+
+<!-- MUSIC PAGE -->
+
+<div id="playerPage">
+
+    <header>
+        <h2>🎵 Sri Music</h2>
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+    </header>
+
+    <div class="upload-area">
+
+        <h3>Upload Your Songs 🎧</h3>
+        <p style="color:#aaa">
+            Add your favourite music to your library
+        </p>
+
+        <label for="songInput" class="upload-btn">
+            + Upload Songs
+        </label>
+
+        <input type="file" id="songInput"
+               accept="audio/*" multiple>
+
+    </div>
+
+    <h3 class="section-title">
+        My Music Library
+    </h3>
+
+    <input type="text" class="search"
+           id="searchInput"
+           placeholder="🔍 Search songs..."
+           oninput="displaySongs()">
+
+    <p id="songCount" style="color:#aaa"></p>
+
+    <div id="songList">
+        <div class="empty">Loading songs...</div>
+    </div>
+
+    <div class="bottom-player">
+
+        <h4 id="nowPlaying">No song selected</h4>
+
+        <audio id="audioPlayer" controls></audio>
+
+        <div class="controls">
+            <button onclick="previousSong()">⏮</button>
+            <button onclick="togglePlay()">▶</button>
+            <button onclick="nextSong()">⏭</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// LOGIN DETAILS
+const USERNAME = "@sri";
+const PASSWORD = "@sriKD";
+
+function login() {
+
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if(user === USERNAME && pass === PASSWORD) {
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("playerPage").style.display = "block";
+
+        loadSongs();
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "Incorrect username or password!";
+
+    }
+}
+
+function logout() {
+
+    document.getElementById("playerPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+
+    audio.pause();
+}
+
+
+// INDEXED DB STORAGE
+
+let db;
+
+const request = indexedDB.open("SriMusicDatabase", 1);
+
+request.onupgradeneeded = function(event) {
+
+    db = event.target.result;
+
+    if(!db.objectStoreNames.contains("songs")) {
+
+        db.createObjectStore("songs", {
+            keyPath: "id",
+            autoIncrement: true
+        });
+
+    }
+};
+
+request.onsuccess = function(event) {
+
+    db = event.target.result;
+
+};
+
+request.onerror = function() {
+    alert("Database error!");
+};
+
+
+// VARIABLES
+
+let songs = [];
+let currentIndex = -1;
+
+const audio = document.getElementById("audioPlayer");
+
+
+// UPLOAD SONGS
+
+document.getElementById("songInput")
+.addEventListener("change", async function(event) {
+
+    const files = Array.from(event.target.files);
+
+    if(!db) {
+        alert("Database is not ready. Try again.");
+        return;
+    }
+
+    for(const file of files) {
+
+        if(!file.type.startsWith("audio/")) continue;
+
+        const song = {
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            blob: file
+        };
+
+        await saveSong(song);
+
+    }
+
+    event.target.value = "";
+
+    await loadSongs();
+
+    alert("Songs uploaded successfully!");
+
+});
+
+
+function saveSong(song) {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = db.transaction(["songs"], "readwrite");
+
+        transaction.objectStore("songs").add(song);
+
+        transaction.oncomplete = resolve;
+        transaction.onerror = reject;
+
+    });
+
+}
+
+
+// LOAD SONGS
+
+function loadSongs() {
+
+    if(!db) {
+        setTimeout(loadSongs, 300);
+        return;
+    }
+
+    const transaction = db.transaction(["songs"], "readonly");
+
+    const store = transaction.objectStore("songs");
+
+    const request = store.getAll();
+
+    request.onsuccess = function() {
+
+        songs = request.result;
+
+        displaySongs();
+
+    };
+
+}
+
+
+// DISPLAY PLAYLIST
+
+function displaySongs() {
+
+    const list = document.getElementById("songList");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = songs.filter(song =>
+        song.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("songCount").innerText =
+        songs.length + " songs in your library";
+
+    if(filtered.length === 0) {
+
+        list.innerHTML =
+        '<div class="empty">No songs found 🎵</div>';
+
+        return;
+    }
+
+    list.innerHTML = "";
+
+    filtered.forEach(song => {
+
+        const index = songs.findIndex(s => s.id === song.id);
+
+        const item = document.createElement("div");
+        item.className = "song";
+
+        const icon = document.createElement("div");
+        icon.className = "song-icon";
+        icon.textContent = "🎵";
+
+        const info = document.createElement("div");
+        info.className = "song-info";
+
+        const title = document.createElement("h4");
+        title.textContent = song.name;
+
+        const size = document.createElement("p");
+        size.textContent =
+            (song.size / (1024 * 1024)).toFixed(2) + " MB";
+
+        info.append(title, size);
+
+        const play = document.createElement("button");
+        play.className = "play-btn";
+        play.textContent = "▶";
+        play.onclick = () => playSong(index);
+
+        const del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "✕";
+        del.onclick = () => deleteSong(song.id);
+
+        item.append(icon, info, play, del);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+// PLAY SONG
+
+let currentURL = null;
+
+function playSong(index) {
+
+    if(index < 0 || index >= songs.length) return;
+
+    currentIndex = index;
+
+    const song = songs[index];
+
+    if(currentURL) {
+        URL.revokeObjectURL(currentURL);
+    }
+
+    currentURL = URL.createObjectURL(song.blob);
+
+    audio.src = currentURL;
+
+    document.getElementById("nowPlaying").innerText =
+        "🎵 " + song.name;
+
+    audio.play().catch(() => {});
+
+}
+
+
+// PLAY / PAUSE
+
+function togglePlay() {
+
+    if(currentIndex === -1) {
+
+        if(songs.length > 0) {
+            playSong(0);
+        }
+
+        return;
+    }
+
+    if(audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+
+}
+
+
+// NEXT SONG
+
+function nextSong() {
+
+    if(songs.length === 0) return;
+
+    let next = (currentIndex + 1) % songs.length;
+
+    playSong(next);
+
+}
+
+
+// PREVIOUS SONG
+
+function previousSong() {
+
+    if(songs.length === 0) return;
+
+    let previous =
+        (currentIndex - 1 + songs.length) % songs.length;
+
+    playSong(previous);
+
+}
+
+
+// AUTOMATIC NEXT
+
+audio.addEventListener("ended", nextSong);
+
+
+// DELETE SONG
+
+function deleteSong(id) {
+
+    if(!confirm("Delete this song?")) return;
+
+    const index = songs.findIndex(song => song.id === id);
+
+    if(index === currentIndex) {
+
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+
+        if(currentURL) {
+            URL.revokeObjectURL(currentURL);
+            currentURL = null;
+        }
+
+        currentIndex = -1;
+
+        document.getElementById("nowPlaying").innerText =
+            "No song selected";
+
+    } else if(index < currentIndex) {
+
+        currentIndex--;
+
+    }
+
+    const transaction =
+        db.transaction(["songs"], "readwrite");
+
+    transaction.objectStore("songs").delete(id);
+
+    transaction.oncomplete = loadSongs;
+
+}
+
+</script>
+
+</body>
+</html>
+
